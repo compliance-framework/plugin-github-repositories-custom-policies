@@ -12,6 +12,7 @@ risk_templates := [{
 	"statement": "Production deployments without a linked Jira change request (CR) ticket indicate that the change may not have gone through the formal change management process. Untracked production changes bypass risk assessment, approval gates, and rollback planning. This increases the probability of introducing instability, security regressions, or compliance violations into the production environment without organizational oversight or an auditable approval trail.",
 	"likelihood_hint": "moderate",
 	"impact_hint": "high",
+	"violation_ids": ["deployment_missing_jira_cr"],
 	"threat_refs": [
 		{
 			"system": "https://cwe.mitre.org",

@@ -8,6 +8,7 @@ risk_templates := [{
 	"statement": "Release notes that do not reference pull requests, issues, or change tickets make it impossible to trace released changes back to approved work items. This breaks the audit trail required for change management compliance, prevents reviewers from confirming that only approved changes were included, and hinders post-release incident investigation.",
 	"likelihood_hint": "moderate",
 	"impact_hint": "moderate",
+	"violation_ids": ["no_release_present", "release_notes_no_tracked_work"],
 	"threat_refs": [
 		{
 			"system": "https://cwe.mitre.org",
