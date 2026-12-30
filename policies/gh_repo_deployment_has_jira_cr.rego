@@ -47,6 +47,11 @@ risk_templates := [{
 
 jira_ticket_pattern := "[A-Z][A-Z0-9]+-[0-9]+"
 
+# [] when the repository has none, and null when they could not be read.
+skip_reason := "Deployment data is not available, so change request references cannot be evaluated." if {
+	object.get(input, "deployments", null) == null
+}
+
 violation[{"id": "deployment_missing_jira_cr", "remarks": remarks}] if {
 	some deployment_with_statuses in input.deployments
 	deployment := deployment_with_statuses.deployment
