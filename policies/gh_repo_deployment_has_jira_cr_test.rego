@@ -153,3 +153,13 @@ test_violation_when_multiple_deployments_one_missing_jira if {
 	violations := policy.violation with input as inp
 	count(violations) == 1
 }
+
+test_skip_when_deployments_could_not_be_read if {
+	policy.skip_reason != "" with input as {"deployments": null}
+	policy.skip_reason != "" with input as {}
+}
+
+test_pass_when_there_are_no_deployments if {
+	not policy.skip_reason with input as {"deployments": []}
+	count(policy.violation) == 0 with input as {"deployments": []}
+}
