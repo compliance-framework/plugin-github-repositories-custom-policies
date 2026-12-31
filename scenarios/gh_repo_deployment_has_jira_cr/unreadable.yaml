@@ -1,0 +1,26 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh-repo-deployment-has-jira-cr-unreadable
+  description: The credential may not read the deployments
+extends: baseline
+faults:
+  - { kind: status, op: repos/list-deployments, status: 403 }
+state:
+  deployment_status:
+  - key: example-org/app/2/1
+    merge:
+      description: Done
+  - key: example-org/app/2/2
+    merge:
+      description: Done
+  - key: example-org/app/2/9
+    merge:
+      description: Done
+check:
+  id: gh_repo_deployment_has_jira_cr
+  outcome: skip
+  agent: fails
+  subject:
+    organization: example-org
+    repository: app
